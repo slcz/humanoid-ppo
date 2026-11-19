@@ -9,13 +9,3 @@ runs/
 checkpoints/
 .hf-cache/
 AGENTS.md
-
-# legacy JAX/MJX
-env.py
-ppo.py
-train.py
-train_pendulum.py
-pendulum.py
-view.py
-check.py
-.ssh_known_hosts

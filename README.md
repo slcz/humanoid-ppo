@@ -12,8 +12,7 @@ A from-scratch 19-DoF humanoid trained with PPO. Physics runs in `mujoco_warp` o
 | `train_warp.py` | 16k-environment training loop, eval, HF checkpoints |
 | `checkpoint.py` | HF upload/download |
 | `record_eval.py` | run a checkpoint on Warp and save a trajectory |
-| `replay.py` | play a recorded trajectory in MuJoCo (Mac-friendly) |
-| `play.py` | run a checkpoint directly in MuJoCo C (local, approximate) |
+| `replay.py` | play a recorded trajectory in MuJoCo |
 | `check_reward.py` | reward/contact contract tests |
 
 ## Setup
@@ -59,7 +58,6 @@ reward = gain - 0.01 * smooth - 2.0 * terminated
 - Falling or excessive tilt terminates the episode with `-2`.
 - Flight does not terminate. Forward flight earns nothing; backward flight keeps its negative displacement.
 - Floor contact is checked through the Warp contact list.
-- The 10-second episode limits running away from the reward scale.
 
 ## Record and replay
 
@@ -77,18 +75,4 @@ Copy `eval.npz` to the Mac and play it:
 
 `replay.py` accepts any trajectory filename; without an argument it uses `eval.npz`.
 
-## Play a checkpoint locally
-
-PyTorch and MuJoCo C are enough to run the policy directly on a Mac:
-
-```bash
-pip install -r requirements-play.txt
-.venv/bin/mjpython play.py checkpoints/humanoid_long500.pt
-```
-
-This runs the policy closed-loop in MuJoCo C, not Warp. The dynamics differ, so the behavior is approximate; use `record_eval.py` + `replay.py` when exact Warp playback is required.
-
-## Notes
-
-- Training is Warp/NVIDIA-only; the JAX/MJX implementation was the earlier fallback and is not part of this repository.
-- The checkpoint files and recorded trajectories are not committed; they live in `checkpoints/` and `*.npz`.
+This is the exact playback path: it replays the recorded `qpos`, not a re-simulation. Direct local policy playback is not provided because Warp is NVIDIA-only and a Warp-trained policy does not transfer reliably to MuJoCo C.
