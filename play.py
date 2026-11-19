@@ -12,6 +12,7 @@ XML = "humanoid.xml"
 ACTION_SCALE = 0.4
 FRAME_SKIP = 10
 EPISODE_STEPS = 500
+FALL_STEPS = 100
 
 MODEL = mujoco.MjModel.from_xml_path(XML)
 PELVIS = mujoco.mj_name2id(MODEL, mujoco.mjtObj.mjOBJ_BODY, "pelvis")
@@ -97,6 +98,18 @@ while viewer.is_running():
     time.sleep(1.0 / 50.0)
 
     if done:
+        fell = data.qpos[2] < 0.55 or up < 0.5
+        if fell:
+            for _ in range(FALL_STEPS):
+                data.ctrl[:] = 0.0
+                for _ in range(FRAME_SKIP):
+                    mujoco.mj_step(MODEL, data)
+                viewer.cam.lookat[:] = [data.qpos[0], data.qpos[1], 0.4]
+                viewer.set_texts([
+                    (None, mujoco.mjtGridPos.mjGRID_TOPLEFT, "falling", f"z {data.qpos[2]:.2f}"),
+                ])
+                viewer.sync()
+                time.sleep(1.0 / 50.0)
         time.sleep(0.4)
         reset(data)
         last_action = np.zeros(19, dtype=np.float32)
