@@ -9,3 +9,4 @@ runs/
 checkpoints/
 .hf-cache/
 AGENTS.md
+.ssh_known_hosts
