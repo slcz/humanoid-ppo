@@ -6,6 +6,9 @@ import torch
 from ppo_torch import ActorCritic
 from warp_env import WarpEnv
 
+torch.manual_seed(0)
+np.random.seed(0)
+
 checkpoint_path = sys.argv[1] if len(sys.argv) > 1 else "runs/latest.pt"
 output_path = sys.argv[2] if len(sys.argv) > 2 else "eval.npz"
 
