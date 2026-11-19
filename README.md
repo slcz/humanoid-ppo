@@ -82,6 +82,7 @@ Copy `eval.npz` to the Mac and play it:
 PyTorch and MuJoCo C are enough to run the policy directly on a Mac:
 
 ```bash
+pip install -r requirements-play.txt
 .venv/bin/mjpython play.py checkpoints/humanoid_long500.pt
 ```
 
