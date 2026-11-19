@@ -13,13 +13,19 @@ repo = os.environ["HF_MODEL_REPO"]
 token = os.environ["HF_TOKEN"]
 api = HfApi(token=token)
 
-commits = api.list_repo_commits(repo_id=repo, repo_type="model")[:40]
-indices = sorted(set(round(i * (len(commits) - 1) / 9) for i in range(10)))
-selected = list(reversed(indices))
-
-for order, index in enumerate(selected):
-    commit = commits[index]
-    sha = commit.commit_id
+COMMITS = [
+    "3d8ef52266684d3ab11184837daaaaec81a4f84c",
+    "202644bf70d076ee7d1d26cf85030c414702a9ed",
+    "002ddb8e8f9a0de9a108584dc05dc59599d8a73c",
+    "d6ec4ca75ecbe14d814e7493faaf1efc09dd5b15",
+    "67d0ce93fe298e9774668210e88152bdcea266c4",
+    "caad08c89197e4249b6a16668b2a322b9cfc3f21",
+    "80bc6b0e4ab7dd687cc3fac6f97ac9df16bc786c",
+    "a55b893ba3a64eb965b244e420b12c5c5ad82ffd",
+    "934935fe41eac5adccb41cff3cb3e1e84dcdd10e",
+    "fa5356a22a75404ebd55502a3d31d53de852f3a0",
+]
+for order, sha in enumerate(COMMITS):
     local_dir = f"runs/history/{sha[:8]}"
     path = hf_hub_download(
         repo_id=repo,
