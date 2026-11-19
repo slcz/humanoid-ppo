@@ -4,7 +4,7 @@ import numpy as np
 import torch
 
 from ppo_torch import ActorCritic
-from warp_env import WarpEnv
+from warp_env import WarpEnv, EPISODE_STEPS
 
 torch.manual_seed(0)
 np.random.seed(0)
@@ -18,20 +18,33 @@ net = ActorCritic(69, 19, 256).cuda()
 net.load_state_dict(state["model"])
 net.eval()
 
-env = WarpEnv(1)
+FALL_STEPS = 100
+
+env = WarpEnv(1, auto_reset=False)
 obs = env.reset()
 qpos, actions, taus, rewards, dones = [], [], [], [], []
-for t in range(1000):
-    with torch.no_grad():
-        mean, _ = net(obs)
-        action = torch.clamp(mean, -1.0, 1.0)
-    obs, reward, done = env.step(action)
+
+
+def record(action):
     qpos.append(env.qpos[0].detach().cpu().numpy().copy())
     actions.append(action[0].detach().cpu().numpy().copy())
     taus.append(env.tau[0].detach().cpu().numpy().copy())
     rewards.append(float(reward[0]))
     dones.append(bool(done[0]))
-    if dones[-1]:
+
+
+for t in range(1000):
+    with torch.no_grad():
+        mean, _ = net(obs)
+        action = torch.clamp(mean, -1.0, 1.0)
+    obs, reward, done = env.step(action)
+    record(action)
+    if done:
+        if t < EPISODE_STEPS - 1:
+            zero = torch.zeros(1, 19, device="cuda")
+            for _ in range(FALL_STEPS):
+                obs, reward, done = env.step(zero)
+                record(zero)
         break
 
 np.savez(
