@@ -1,0 +1,104 @@
+<mujoco model="humanoid19">
+  <compiler angle="radian" inertiafromgeom="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" solver="Newton" iterations="5" ls_iterations="5"/>
+  <statistic center="0 0 0.7" extent="1.6"/>
+  <visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.8 0.8 0.8"/>
+    <global azimuth="135" elevation="-15" offwidth="1280" offheight="720"/>
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.18 0.22 0.28" rgb2="0.26 0.31 0.38"/>
+    <material name="grid" texture="grid" texrepeat="6 6" reflectance="0.1"/>
+  </asset>
+  <default>
+    <joint damping="0.3" armature="0.02" limited="true"/>
+    <geom contype="1" conaffinity="0" condim="3" friction="1 0.005 0.0001" rgba="0.7 0.7 0.7 1"/>
+    <motor gear="1"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="20 20 0.1" material="grid" contype="0" conaffinity="1"/>
+    <body name="pelvis" pos="0 0 0.78">
+      <freejoint/>
+      <geom name="pelvis" type="box" size="0.10 0.14 0.09" mass="6" rgba="0.45 0.45 0.48 1"/>
+      <body name="torso" pos="0 0 0.08">
+        <joint name="waist" axis="0 0 1" range="-0.6 0.6"/>
+        <geom name="torso" type="box" size="0.085 0.13 0.16" pos="0 0 0.16" mass="10" rgba="0.72 0.28 0.24 1"/>
+        <body name="head" pos="0 0 0.36">
+          <geom name="head" type="sphere" size="0.09" mass="1.5" rgba="0.88 0.78 0.6 1"/>
+        </body>
+        <body name="upper_arm_l" pos="0 0.16 0.24">
+          <joint name="shoulder_pitch_l" axis="0 1 0" range="-1.5 1.5"/>
+          <joint name="shoulder_roll_l" axis="1 0 0" range="-0.8 0.8"/>
+          <geom name="upper_arm_l" type="capsule" size="0.035 0.095" pos="0 0 -0.13" mass="0.9" rgba="0.28 0.5 0.7 1"/>
+          <body name="forearm_l" pos="0 0 -0.26">
+            <joint name="elbow_l" axis="0 -1 0" range="0 2.0"/>
+            <geom name="forearm_l" type="capsule" size="0.03 0.09" pos="0 0 -0.12" mass="0.6" rgba="0.28 0.5 0.7 1"/>
+            <geom name="hand_l" type="sphere" size="0.035" pos="0 0 -0.26" mass="0.15" rgba="0.88 0.78 0.6 1"/>
+          </body>
+        </body>
+        <body name="upper_arm_r" pos="0 -0.16 0.24">
+          <joint name="shoulder_pitch_r" axis="0 1 0" range="-1.5 1.5"/>
+          <joint name="shoulder_roll_r" axis="1 0 0" range="-0.8 0.8"/>
+          <geom name="upper_arm_r" type="capsule" size="0.035 0.095" pos="0 0 -0.13" mass="0.9" rgba="0.28 0.5 0.7 1"/>
+          <body name="forearm_r" pos="0 0 -0.26">
+            <joint name="elbow_r" axis="0 -1 0" range="0 2.0"/>
+            <geom name="forearm_r" type="capsule" size="0.03 0.09" pos="0 0 -0.12" mass="0.6" rgba="0.28 0.5 0.7 1"/>
+            <geom name="hand_r" type="sphere" size="0.035" pos="0 0 -0.26" mass="0.15" rgba="0.88 0.78 0.6 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="thigh_l" pos="0 0.09 -0.06">
+        <joint name="hip_yaw_l" axis="0 0 1" range="-0.6 0.6"/>
+        <joint name="hip_roll_l" axis="1 0 0" range="-0.5 0.5"/>
+        <joint name="hip_pitch_l" axis="0 1 0" range="-1.2 0.8"/>
+        <geom name="thigh_l" type="capsule" size="0.05 0.11" pos="0 0 -0.16" mass="3" rgba="0.38 0.38 0.42 1"/>
+        <body name="shin_l" pos="0 0 -0.32">
+          <joint name="knee_l" axis="0 1 0" range="0 2.2"/>
+          <geom name="shin_l" type="capsule" size="0.04 0.12" pos="0 0 -0.16" mass="2" rgba="0.38 0.38 0.42 1"/>
+          <body name="foot_l" pos="0 0 -0.32">
+            <joint name="ankle_pitch_l" axis="0 1 0" range="-0.6 0.6"/>
+            <joint name="ankle_roll_l" axis="1 0 0" range="-0.4 0.4"/>
+            <geom name="foot_l" type="box" size="0.11 0.045 0.03" pos="0 0 -0.05" mass="0.7" rgba="0.2 0.2 0.22 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="thigh_r" pos="0 -0.09 -0.06">
+        <joint name="hip_yaw_r" axis="0 0 1" range="-0.6 0.6"/>
+        <joint name="hip_roll_r" axis="1 0 0" range="-0.5 0.5"/>
+        <joint name="hip_pitch_r" axis="0 1 0" range="-1.2 0.8"/>
+        <geom name="thigh_r" type="capsule" size="0.05 0.11" pos="0 0 -0.16" mass="3" rgba="0.38 0.38 0.42 1"/>
+        <body name="shin_r" pos="0 0 -0.32">
+          <joint name="knee_r" axis="0 1 0" range="0 2.2"/>
+          <geom name="shin_r" type="capsule" size="0.04 0.12" pos="0 0 -0.16" mass="2" rgba="0.38 0.38 0.42 1"/>
+          <body name="foot_r" pos="0 0 -0.32">
+            <joint name="ankle_pitch_r" axis="0 1 0" range="-0.6 0.6"/>
+            <joint name="ankle_roll_r" axis="1 0 0" range="-0.4 0.4"/>
+            <geom name="foot_r" type="box" size="0.11 0.045 0.03" pos="0 0 -0.05" mass="0.7" rgba="0.2 0.2 0.22 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="waist" joint="waist" ctrlrange="-80 80"/>
+    <motor name="shoulder_pitch_l" joint="shoulder_pitch_l" ctrlrange="-60 60"/>
+    <motor name="shoulder_roll_l" joint="shoulder_roll_l" ctrlrange="-40 40"/>
+    <motor name="elbow_l" joint="elbow_l" ctrlrange="-40 40"/>
+    <motor name="shoulder_pitch_r" joint="shoulder_pitch_r" ctrlrange="-60 60"/>
+    <motor name="shoulder_roll_r" joint="shoulder_roll_r" ctrlrange="-40 40"/>
+    <motor name="elbow_r" joint="elbow_r" ctrlrange="-40 40"/>
+    <motor name="hip_yaw_l" joint="hip_yaw_l" ctrlrange="-80 80"/>
+    <motor name="hip_roll_l" joint="hip_roll_l" ctrlrange="-120 120"/>
+    <motor name="hip_pitch_l" joint="hip_pitch_l" ctrlrange="-150 150"/>
+    <motor name="knee_l" joint="knee_l" ctrlrange="-150 150"/>
+    <motor name="ankle_pitch_l" joint="ankle_pitch_l" ctrlrange="-90 90"/>
+    <motor name="ankle_roll_l" joint="ankle_roll_l" ctrlrange="-50 50"/>
+    <motor name="hip_yaw_r" joint="hip_yaw_r" ctrlrange="-80 80"/>
+    <motor name="hip_roll_r" joint="hip_roll_r" ctrlrange="-120 120"/>
+    <motor name="hip_pitch_r" joint="hip_pitch_r" ctrlrange="-150 150"/>
+    <motor name="knee_r" joint="knee_r" ctrlrange="-150 150"/>
+    <motor name="ankle_pitch_r" joint="ankle_pitch_r" ctrlrange="-90 90"/>
+    <motor name="ankle_roll_r" joint="ankle_roll_r" ctrlrange="-50 50"/>
+  </actuator>
+</mujoco>

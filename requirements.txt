@@ -1,0 +1,6 @@
+mujoco==4.0.1
+mujoco-warp==4.0.1
+warp-lang==1.18.0
+torch
+numpy
+huggingface_hub
