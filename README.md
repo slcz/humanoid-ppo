@@ -21,10 +21,16 @@ Training requires Linux, an NVIDIA GPU, CUDA, and Python 3.12.
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env
 ```
 
-Set `HF_MODEL_REPO` and `HF_TOKEN` in `.env` to enable checkpoint upload/download.
+Create a local `.env` with:
+
+```text
+HF_MODEL_REPO=your-name/humanoid-ppo
+HF_TOKEN=...
+```
+
+`HF_MODEL_REPO` and `HF_TOKEN` enable checkpoint upload/download.
 
 ## Train
 
